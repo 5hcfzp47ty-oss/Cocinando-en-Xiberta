@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Interactivo Salvadoreño</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        salva: {
+                            blue: '#0047AB',
+                            light: '#EBF4FF',
+                            accent: '#F59E0B',
+                            dark: '#1E293B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #334155;
+        }
+        .custom-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+        .recipe-card:hover .recipe-img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="bg-salva-blue text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <i class="ph-fill ph-cooking-pot text-2xl text-salva-accent"></i>
+                    <span class="font-bold text-xl tracking-tight">Sabor Salvadoreño</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#planner" class="hover:bg-blue-800 px-3 py-2 rounded-md text-sm font-medium transition">Menú</a>
+                        <a href="#ingredientes" class="hover:bg-blue-800 px-3 py-2 rounded-md text-sm font-medium transition">Ingredientes</a>
+                        <a href="#recetas" class="hover:bg-blue-800 px-3 py-2 rounded-md text-sm font-medium transition">Recetas</a>
+                        <a href="#dietas" class="hover:bg-blue-800 px-3 py-2 rounded-md text-sm font-medium transition">Dietas</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-white border-b border-gray-200 py-12 lg:py-20 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+CjxwYXRoIGQ9Ik0wIDBoNDB2NDBIMHoiIGZpbGw9Im5vbmUiLz4KPHBhdGggZD0iTTIwIDIwYy01LjUyMyAwLTEwLTQuNDc3LTEwLTEwczQuNDc3LTEwIDEwLTEwIDEwIDQuNDc3IDEwIDEwLTQuNDc3IDEwLTEwIDEwek0yMCA0MGMtNS41MjMgMC0xMC00LjQ3Ny0xMC0xMHMyMC0yMCAyMC0yMGMwIDUuNTIzLTQuNDc3IDEwLTEwIDEwcy0xMCA0LjQ3Ny0xMCAxMCA0LjQ3NyAxMCAxMCAxMHoiIGZpbGw9IiMwMDQ3QUIiIGZpbGwtb3BhY2l0eT0iMSIvPgo8L3N2Zz4=')]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span class="text-salva-accent font-semibold tracking-wider uppercase text-sm mb-2 block">Planeador Nutricional</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-salva-dark mb-4">Crea tu Menú Semanal</h1>
+            <p class="mt-4 max-w-2xl text-lg text-gray-500 mx-auto">Selecciona tus comidas favoritas utilizando listas desplegables. Todas las opciones están basadas en la auténtica gastronomía de El Salvador.</p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+
+        <section id="planner" class="scroll-mt-20">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-3xl font-bold text-salva-dark flex items-center gap-3">
+                    <i class="ph-fill ph-calendar-check text-salva-blue"></i>
+                    Tu Menú (Lunes - Sábado)
+                </h2>
+                <button onclick="mostrarResumen()" class="bg-salva-accent hover:bg-yellow-600 text-white font-semibold py-2 px-4 rounded-lg shadow-sm transition flex items-center gap-2">
+                    <i class="ph-bold ph-list-checks"></i>
+                    Ver Resumen
+                </button>
+            </div>
+
+            <!-- Contenedor del Grid Dinámico -->
+            <div id="planner-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Los días se inyectarán aquí con JavaScript -->
+            </div>
+            
+            <!-- Alerta de Resumen Oculta -->
+            <div id="resumen-modal" class="hidden fixed inset-0 bg-black/50 z-[100] flex items-center justify-center p-4 backdrop-blur-sm transition-opacity">
+                <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-salva-light/50">
+                        <h3 class="text-2xl font-bold text-salva-blue">Resumen de tu Semana</h3>
+                        <button onclick="cerrarResumen()" class="text-gray-400 hover:text-gray-700 transition">
+                            <i class="ph-bold ph-x text-2xl"></i>
+                        </button>
+                    </div>
+                    <div id="resumen-content" class="p-6 overflow-y-auto flex-1 space-y-4">
+                        <!-- Contenido del resumen -->
+                    </div>
+                    <div class="p-6 border-t border-gray-100 bg-gray-50">
+                        <button onclick="cerrarResumen()" class="w-full bg-salva-blue hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition">
+                            ¡Listo, a cocinar!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ingredientes" class="scroll-mt-20 bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-salva-dark">Los Pilares de Nuestra Cocina</h2>
+                <p class="text-gray-500 mt-2">Ingredientes más consumidos en El Salvador para armar tus platillos.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-5 rounded-2xl bg-orange-50 border border-orange-100">
+                    <i class="ph-fill ph-grains text-4xl text-orange-500 mb-3"></i>
+                    <h3 class="font-bold text-lg mb-2">Básicos</h3>
+                    <p class="text-sm text-gray-600">Frijoles (rojos y seda), maíz (masa, elote), arroz blanco, huevos.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-yellow-50 border border-yellow-100">
+                    <i class="ph-fill ph-cheese text-4xl text-yellow-500 mb-3"></i>
+                    <h3 class="font-bold text-lg mb-2">Lácteos</h3>
+                    <p class="text-sm text-gray-600">Queso duro blando, queso fresco, crema, requesón, cuajada.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-red-50 border border-red-100">
+                    <i class="ph-fill ph-meat text-4xl text-red-500 mb-3"></i>
+                    <h3 class="font-bold text-lg mb-2">Proteínas</h3>
+                    <p class="text-sm text-gray-600">Pollo, res, cerdo (chicharrón), pescado, mariscos, chorizo.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-green-50 border border-green-100">
+                    <i class="ph-fill ph-plant text-4xl text-green-500 mb-3"></i>
+                    <h3 class="font-bold text-lg mb-2">Vegetales y Más</h3>
+                    <p class="text-sm text-gray-600">Plátano, tomate, cebolla, chile verde, aguacate, pipián, yuca, loroco, relajo.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="recetas" class="scroll-mt-20">
+            <h2 class="text-3xl font-bold text-salva-dark mb-8 flex items-center gap-3">
+                <i class="ph-fill ph-book-open-text text-salva-blue"></i>
+                Recetario Detallado
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Receta 1 -->
+                <article class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden recipe-card group">
+                    <div class="h-48 overflow-hidden bg-gray-200 relative">
+                        <img src="https://placehold.co/600x400/0047AB/FFFFFF?text=Pollo+Guisado" alt="Pollo Guisado" class="w-full h-full object-cover recipe-img transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-salva-dark mb-2">Pollo Guisado Salvadoreño</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-sm text-salva-blue uppercase">Ingredientes Clave</h4>
+                                <p class="text-sm text-gray-600 mt-1">Pollo en piezas, tomate, cebolla, chile verde, zanahoria, papa, mostaza, salsa inglesa, "Relajo" (especias).</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-salva-blue uppercase">Preparación Básica</h4>
+                                <ul class="text-sm text-gray-600 list-disc pl-4 mt-1 space-y-1">
+                                    <li>Marinar el pollo con mostaza y especias.</li>
+                                    <li>Sofreír y dorar el pollo.</li>
+                                    <li>Licuar tomate, cebolla, chile y relajo para la salsa.</li>
+                                    <li>Cocinar el pollo en la salsa junto con las verduras picadas hasta que ablanden.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Receta 2 -->
+                <article class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden recipe-card group">
+                    <div class="h-48 overflow-hidden bg-gray-200 relative">
+                        <img src="https://placehold.co/600x400/F59E0B/FFFFFF?text=Pupusas" alt="Pupusas" class="w-full h-full object-cover recipe-img transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-salva-dark mb-2">Pupusas de Frijol con Queso</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-sm text-salva-blue uppercase">Ingredientes Clave</h4>
+                                <p class="text-sm text-gray-600 mt-1">Harina de maíz nixtamalizado, agua, frijoles rojos fritos (espesos), quesillo o queso mozzarella.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-salva-blue uppercase">Preparación Básica</h4>
+                                <ul class="text-sm text-gray-600 list-disc pl-4 mt-1 space-y-1">
+                                    <li>Amasar la harina con agua hasta que esté suave.</li>
+                                    <li>Hacer una "bolita" con hoyo en medio y rellenar.</li>
+                                    <li>Cerrar y palmear ("tondear") hasta hacer un disco.</li>
+                                    <li>Cocinar en comal caliente hasta dorar de ambos lados.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Receta 3 -->
+                <article class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden recipe-card group">
+                    <div class="h-48 overflow-hidden bg-gray-200 relative">
+                        <img src="https://placehold.co/600x400/7C2D12/FFFFFF?text=Casamiento" alt="Casamiento" class="w-full h-full object-cover recipe-img transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-salva-dark mb-2">Casamiento Tradicional</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-sm text-salva-blue uppercase">Ingredientes Clave</h4>
+                                <p class="text-sm text-gray-600 mt-1">Frijoles rojos salcochados, arroz blanco cocido, cebolla picada, chile verde, aceite o manteca.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-salva-blue uppercase">Preparación Básica</h4>
+                                <ul class="text-sm text-gray-600 list-disc pl-4 mt-1 space-y-1">
+                                    <li>Sofreír cebolla y chile verde.</li>
+                                    <li>Agregar los frijoles con un poco de sopa y aplastar algunos.</li>
+                                    <li>Incorporar el arroz y mezclar hasta que tome color.</li>
+                                    <li>Cocinar hasta secar y tostar ligeramente.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="dietas" class="scroll-mt-20 mb-20">
+            <div class="bg-salva-dark rounded-3xl p-8 lg:p-12 text-white relative overflow-hidden shadow-lg">
+                <div class="absolute top-0 right-0 -mr-16 -mt-16 opacity-10">
+                    <i class="ph-fill ph-heartbeat text-[300px]"></i>
+                </div>
+                
+                <div class="relative z-10">
+                    <h2 class="text-3xl font-bold mb-8">Tipos de Dietas y Comida Salvadoreña</h2>
+                    <p class="text-gray-300 mb-10 max-w-3xl">Los nutricionistas suelen adaptar diferentes enfoques dietéticos utilizando nuestros ingredientes locales. Aquí te explicamos cómo se aplican.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Dieta 1 -->
+                        <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="ph-fill ph-scales text-3xl text-salva-accent"></i>
+                                <h3 class="font-bold text-xl">Dieta Equilibrada (El Plato)</h3>
+                            </div>
+                            <p class="text-sm text-gray-200 mb-3">Controlar porciones de carbohidratos, aumentar vegetales y proteína magra.</p>
+                            <div class="bg-black/20 p-3 rounded-lg text-sm text-gray-300">
+                                <strong>Ejemplo:</strong> 1-2 pupusas de masa delgada (pollo/vegetales) con abundante curtido en lugar de 4 pupusas tradicionales.
+                            </div>
+                        </div>
+
+                        <!-- Dieta 2 -->
+                        <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="ph-fill ph-trend-down text-3xl text-blue-300"></i>
+                                <h3 class="font-bold text-xl">Baja en Carbohidratos (Low Carb)</h3>
+                            </div>
+                            <p class="text-sm text-gray-200 mb-3">Reducir harinas, priorizando proteínas y grasas saludables (aguacate, quesos).</p>
+                            <div class="bg-black/20 p-3 rounded-lg text-sm text-gray-300">
+                                <strong>Ejemplo:</strong> Churrasco, pollo asado, salpicón (sin arroz). Comer el relleno de la pupusa con vegetales en vez de la masa.
+                            </div>
+                        </div>
+
+                        <!-- Dieta 3 -->
+                        <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="ph-fill ph-leaf text-3xl text-green-400"></i>
+                                <h3 class="font-bold text-xl">Alta en Fibra / Plant-based</h3>
+                            </div>
+                            <p class="text-sm text-gray-200 mb-3">Aumentar legumbres y vegetales. ¡Ideal para nuestra cocina rica en frijoles!</p>
+                            <div class="bg-black/20 p-3 rounded-lg text-sm text-gray-300">
+                                <strong>Ejemplo:</strong> Sopa de frijoles con verduras, pupusas de mora/chipilín, plátano asado, tortillas de maíz natural.
+                            </div>
+                        </div>
+
+                        <!-- Dieta 4 -->
+                        <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="ph-fill ph-fire text-3xl text-red-400"></i>
+                                <h3 class="font-bold text-xl">Dieta Hipocalórica (Déficit)</h3>
+                            </div>
+                            <p class="text-sm text-gray-200 mb-3">Reducir calorías totales. El secreto es cambiar el método de cocción.</p>
+                            <div class="bg-black/20 p-3 rounded-lg text-sm text-gray-300">
+                                <strong>Ejemplo:</strong> Cambiar "frito" por "asado o salcochado" (plátano salcochado). Cambiar crema normal por yogurt natural sin azúcar.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Datos del Menú (Opciones)
+        const menuOptions = {
+            desayuno: [
+                "Seleccionar opción...",
+                "El Clásico (Frijoles, huevos, plátano, crema, pan)",
+                "Desayuno con Chorizo, casamiento y queso",
+                "Ligero y Fresco (Requesón, tomate, aguacate, tortilla)",
+                "Frijoles Licuados con huevos y loroco, plátano asado",
+                "Desayuno de Maíz (Tamal de elote/gallina y café)"
+            ],
+            almuerzo: [
+                "Seleccionar opción...",
+                "Sopa de Pata o Res con verduras y yuca",
+                "Sopa de Pollo con arroz, pipián y güisquil",
+                "Pollo guisado en salsa, arroz y ensalada fresca",
+                "Carne deshilada (salpicón cocinado), arroz y casamiento",
+                "Carne guisada con papas y tortillas",
+                "Pollo a la plancha con ensalada verde",
+                "Churrasco (Carne asada, casamiento, chirimol, aguacate)",
+                "Salpicón fresco con arroz y tortillas",
+                "Pescado frito (mojarra/boca colorada) con curtido y limón"
+            ],
+            cena: [
+                "Seleccionar opción...",
+                "Pupusas variadas con curtido y salsa",
+                "Cena Típica (Plátano frito, frijoles, crema, pan)",
+                "Enchiladas salvadoreñas (tortilla tostada, curtido, huevo)",
+                "Casamiento con huevos estrellados y crema",
+                "Antojitos (Yuca frita/salcochada con chicharrón)"
+            ]
+        };
+
+        const daysOfWeek = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+
+        // Función para renderizar los dropdowns
+        function initPlanner() {
+            const plannerGrid = document.getElementById('planner-grid');
+            
+            daysOfWeek.forEach(day => {
+                const dayCard = document.createElement('div');
+                dayCard.className = 'bg-white p-6 rounded-2xl shadow-sm border border-gray-200 transition hover:shadow-md';
+                
+                let selectsHTML = '';
+                
+                ['desayuno', 'almuerzo', 'cena'].forEach(mealType => {
+                    const iconName = mealType === 'desayuno' ? 'ph-sun text-yellow-500' : 
+                                     mealType === 'almuerzo' ? 'ph-sun-horizon text-orange-500' : 
+                                     'ph-moon-stars text-indigo-500';
+                                     
+                    const labelTitle = mealType.charAt(0).toUpperCase() + mealType.slice(1);
+                    
+                    let optionsHTML = menuOptions[mealType].map((opt, index) => 
+                        `<option value="${index === 0 ? '' : opt}">${opt}</option>`
+                    ).join('');
+
+                    selectsHTML += `
+                        <div class="mb-4 last:mb-0">
+                            <label class="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-2">
+                                <i class="ph-fill ${iconName}"></i>
+                                ${labelTitle}
+                            </label>
+                            <select id="${day.toLowerCase()}-${mealType}" class="custom-select w-full bg-gray-50 border border-gray-300 text-gray-800 text-sm rounded-xl focus:ring-salva-blue focus:border-salva-blue block p-3 outline-none transition">
+                                ${optionsHTML}
+                            </select>
+                        </div>
+                    `;
+                });
+
+                dayCard.innerHTML = `
+                    <div class="border-b border-gray-100 pb-3 mb-4 flex justify-between items-center">
+                        <h3 class="text-xl font-bold text-salva-dark">${day}</h3>
+                        <span class="bg-salva-light text-salva-blue text-xs font-bold px-3 py-1 rounded-full border border-blue-100">Día ${daysOfWeek.indexOf(day) + 1}</span>
+                    </div>
+                    ${selectsHTML}
+                `;
+                
+                plannerGrid.appendChild(dayCard);
+            });
+            
+            // Set some default values just to show how it looks
+            document.getElementById('lunes-desayuno').selectedIndex = 1;
+            document.getElementById('lunes-almuerzo').selectedIndex = 2;
+            document.getElementById('lunes-cena').selectedIndex = 1;
+        }
+
+        // Funciones para manejar el Modal de Resumen
+        function mostrarResumen() {
+            const modal = document.getElementById('resumen-modal');
+            const content = document.getElementById('resumen-content');
+            content.innerHTML = ''; // Limpiar anterior
+
+            let hasSelections = false;
+
+            daysOfWeek.forEach(day => {
+                const dayLower = day.toLowerCase();
+                const desayuno = document.getElementById(`${dayLower}-desayuno`).value;
+                const almuerzo = document.getElementById(`${dayLower}-almuerzo`).value;
+                const cena = document.getElementById(`${dayLower}-cena`).value;
+
+                if (desayuno || almuerzo || cena) {
+                    hasSelections = true;
+                    content.innerHTML += `
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                            <h4 class="font-bold text-salva-dark border-b border-gray-200 pb-2 mb-3">${day}</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-start gap-2">
+                                    <i class="ph-fill ph-sun text-yellow-500 mt-0.5"></i> 
+                                    <span class="${!desayuno ? 'text-gray-400 italic' : 'text-gray-700'}">${desayuno || 'Sin seleccionar'}</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="ph-fill ph-sun-horizon text-orange-500 mt-0.5"></i> 
+                                    <span class="${!almuerzo ? 'text-gray-400 italic' : 'text-gray-700'}">${almuerzo || 'Sin seleccionar'}</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="ph-fill ph-moon-stars text-indigo-500 mt-0.5"></i> 
+                                    <span class="${!cena ? 'text-gray-400 italic' : 'text-gray-700'}">${cena || 'Sin seleccionar'}</span>
+                                </li>
+                            </ul>
+                        </div>
+                    `;
+                }
+            });
+
+            if (!hasSelections) {
+                content.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <i class="ph-duotone ph-empty text-5xl mb-3 text-gray-300"></i>
+                        <p>Aún no has seleccionado ninguna comida.</p>
+                        <p class="text-sm">¡Usa los menús desplegables para armar tu semana!</p>
+                    </div>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function cerrarResumen() {
+            document.getElementById('resumen-modal').classList.add('hidden');
+        }
+
+        // Inicializar al cargar
+        window.onload = initPlanner;
+
+    </script>
+</body>
+</html>
